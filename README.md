@@ -13,6 +13,7 @@ Personal link hub and profile page for **José González Alonso** (`@josegonzale
 
 ```text
 .
+├── CNAME        # Custom domain configuration for GitHub Pages
 ├── index.html   # Complete markup, design tokens, theme logic, and link configuration
 ├── LICENSE      # MIT License
 └── README.md    # Project documentation
