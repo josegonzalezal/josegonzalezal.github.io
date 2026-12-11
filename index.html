@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>José González Alonso | Software & AI Developer</title>
+  <title>José González Alonso | Links &amp; Projects</title>
   <style>
     :root {
       --bg: #0b0e14;
       --surface: #131822;
-      --border: #1e2636;
-      --text: #e2e8f0;
-      --muted: #8b9bb4;
+      --surface-hover: #19202e;
+      --border: #232d40;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-dim: rgba(56, 189, 248, 0.12);
     }
@@ -23,293 +24,282 @@
       background-color: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      line-height: 1.6;
-      padding: 2rem 1.25rem;
-    }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2rem;
-      margin-bottom: 2.5rem;
-    }
-    .badge {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      color: var(--accent);
-      background: var(--accent-dim);
-      padding: 0.25rem 0.65rem;
-      border-radius: 4px;
-      margin-bottom: 0.75rem;
-    }
-    h1 {
-      font-size: 2.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.4rem;
-    }
-    .subtitle {
-      font-size: 1.1rem;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-    }
-    .links {
+      line-height: 1.5;
+      padding: 2.5rem 1rem 3rem;
       display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
+      justify-content: center;
     }
-    .links a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.9rem;
-      border: 1px solid var(--border);
+    .wrapper {
+      width: 100%;
+      max-width: 580px;
+    }
+    .profile {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      margin-bottom: 1rem;
       background: var(--surface);
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
-      transition: border-color 0.2s, color 0.2s;
     }
-    .links a:hover {
+    .profile h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.45rem;
+    }
+    .bio {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 1.25rem;
+    }
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+    .social-row a {
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s, border-color 0.18s, color 0.18s;
+      text-decoration: none;
+    }
+    .social-row a:hover {
+      transform: translateY(-2px);
       border-color: var(--accent);
       color: var(--accent);
     }
-    section {
-      margin-bottom: 2.75rem;
+    .social-row svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
     }
-    h2 {
-      font-size: 1.25rem;
-      margin-bottom: 1.1rem;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    h2::before {
-      content: "#";
-      color: var(--accent);
-      font-family: monospace;
-    }
-    .about-text {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
+    .links-stack {
       display: flex;
       flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2.25rem;
+    }
+    .link-btn {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.45rem;
-      color: var(--text);
-    }
-    .card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.9rem;
-    }
-    .tag {
-      font-family: monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      background: var(--accent-dim);
-      padding: 0.15rem 0.45rem;
-      border-radius: 4px;
-    }
-    .card-link {
-      font-size: 0.85rem;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .card-link:hover {
-      text-decoration: underline;
-    }
-    .timeline-item {
-      border-left: 2px solid var(--border);
-      padding-left: 1.1rem;
-      margin-bottom: 1.35rem;
-    }
-    .timeline-item h3 {
-      font-size: 1rem;
-      font-weight: 600;
-    }
-    .timeline-meta {
-      font-size: 0.82rem;
-      color: var(--accent);
-      font-family: monospace;
-      margin-bottom: 0.3rem;
-    }
-    .timeline-item p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .stack-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .stack-pill {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
       color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: transform 0.16s, background-color 0.16s, border-color 0.16s;
     }
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      color: var(--muted);
+    .link-btn:hover {
+      transform: scale(1.015);
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .link-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
       font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .link-arrow {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 0.95rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+    }
+    .project-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      text-decoration: none;
+      color: var(--text);
+      display: block;
+      transition: border-color 0.16s, transform 0.16s;
+    }
+    .project-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .project-header {
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+    .project-header strong {
+      font-size: 0.96rem;
+    }
+    .project-tag {
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+    .project-item p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">@tachys_tau // josegonzalezal</div>
+  <main class="wrapper">
+    <header class="profile">
+      <img class="avatar" src="https://github.com/josegonzalezal.png" alt="José González Alonso" />
       <h1>José González Alonso</h1>
-      <p class="subtitle">Software Developer &amp; AI Engineering Trainee — Systems, Local LLMs, Web &amp; Java Tooling</p>
-      <div class="links">
-        <a href="https://github.com/josegonzalezal" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:josegonzalezal@gmx.com">Email</a>
+      <p class="bio">Multiplatform App Development Student | Former AI Software Engineering Trainee @ Nebius | Python · LLMs · RAG · TypeScript · Java</p>
+
+      <div class="social-row">
+        <a href="mailto:josegonzalezal@gmx.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+        <a href="https://github.com/josegonzalezal" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/josegonzalezal" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
       </div>
     </header>
 
-    <section>
-      <h2>About</h2>
-      <p class="about-text">
-        Multiplatform Application Development (DAM) student based in Spain with hands-on experience building production AI applications, local Model Context Protocol (MCP) servers, client-side cryptography utilities, and zero-dependency desktop and web tools. Focused on clean architecture, privacy-first software, and self-hosted local inference workflows.
-      </p>
-    </section>
+    <section class="links-stack" id="links-list"></section>
 
-    <section>
-      <h2>Selected Projects</h2>
-      <div class="grid" id="projects-grid"></div>
-    </section>
-
-    <section>
-      <h2>Experience &amp; Education</h2>
-      <div class="timeline-item">
-        <h3>AI Software Engineering Trainee — Nebius</h3>
-        <div class="timeline-meta">Jun 2026 – Aug 2026 · Amsterdam, Netherlands</div>
-        <p>Developed a production AI application powered by AWS Bedrock (Amazon Nova), Next.js, TypeScript, Supabase, Trigger.dev, and Langfuse in containerized Docker/WSL2 environments.</p>
-      </div>
-      <div class="timeline-item">
-        <h3>Higher Vocational Training in Multiplatform Application Development (DAM)</h3>
-        <div class="timeline-meta">2024 – Present · CIFP Sagrada Familia SAFAtech (Valladolid)</div>
-        <p>Focused on Java object-oriented programming, relational databases (SQL/MySQL), web standards, Linux administration, and Docker.</p>
-      </div>
-      <div class="timeline-item">
-        <h3>Telecommunications Technician — Telecomunicaciones Merino S.A. &amp; Colegio Don Bosco</h3>
-        <div class="timeline-meta">2021 – 2024 · León, Spain</div>
-        <p>Intermediate Vocational Training in Telecommunications Installations followed by a technical internship focused on hardware diagnostics, networking, and embedded microcontrollers (ESP32, Raspberry Pi).</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Technical Stack &amp; Certifications</h2>
-      <div class="stack-list">
-        <span class="stack-pill">Java 21 &amp; Maven</span>
-        <span class="stack-pill">Python &amp; FastMCP</span>
-        <span class="stack-pill">TypeScript &amp; Next.js</span>
-        <span class="stack-pill">HTML5 / CSS3 / Vanilla JS</span>
-        <span class="stack-pill">SQL / MySQL / Supabase</span>
-        <span class="stack-pill">Docker &amp; Linux</span>
-        <span class="stack-pill">llama.cpp &amp; AWS Bedrock</span>
-        <span class="stack-pill">Harvard CS50x &amp; CS50AI</span>
-        <span class="stack-pill">Anthropic MCP Certified</span>
-      </div>
-    </section>
+    <h2 class="section-title">Open-Source Software</h2>
+    <section class="projects-stack" id="projects-list"></section>
 
     <footer>
-      <span>José González Alonso (Tachys Tau)</span>
-      <span>Hosted via GitHub Pages · josegonzalezal.is-a.dev</span>
+      <span>@tachys_tau · <a href="https://github.com/josegonzalezal/josegonzalezal.github.io" target="_blank" rel="noopener">Source</a></span>
     </footer>
-  </div>
+  </main>
 
   <script>
+    const links = [
+      { label: "X (Twitter)", badge: "X", url: "https://x.com/josegonzalezal" },
+      { label: "Google Developer Program", badge: "G", url: "https://g.dev/josegonzalezal" },
+      { label: "WhatsApp — @josegonzalezal", badge: "WA", url: "https://wa.me/" },
+      { label: "Microsoft Learn Profile", badge: "MS", url: "https://learn.microsoft.com/en-us/users/josegonzalezal/" },
+      { label: "ORCID Researcher ID", badge: "iD", url: "https://orcid.org/" }
+    ];
+
     const projects = [
       {
-        title: "Grapher",
-        description: "Zero-dependency HTML5 Canvas mathematical graphing web app with a custom recursive-descent parser, live parameter sliders, and SVG/LaTeX/MathML export.",
-        tags: ["JavaScript", "HTML5 Canvas", "Parser"],
-        repo: "https://github.com/josegonzalezal/grapher"
+        name: "Grapher",
+        tag: "JS · Canvas",
+        desc: "Zero-dependency mathematical graphing web app with a custom recursive-descent parser and SVG/LaTeX/MathML export.",
+        url: "https://github.com/josegonzalezal/grapher"
       },
       {
-        title: "Palimpsest",
-        description: "Client-side encryption and steganography web application implementing AES-256-GCM and Argon2id embedded directly into PNG and WAV media files.",
-        tags: ["Web Crypto", "AES-256-GCM", "Steganography"],
-        repo: "https://github.com/josegonzalezal/palimpsest"
+        name: "Palimpsest",
+        tag: "AES-256-GCM",
+        desc: "Client-side encryption and steganography web tool embedding Argon2id + AES-GCM payloads into PNG and WAV files.",
+        url: "https://github.com/josegonzalezal/palimpsest"
       },
       {
-        title: "File Searcher",
-        description: "Desktop file indexing and duplicate detection utility built with Java 21, Swing, and Maven featuring a dark UI and automated unit tests.",
-        tags: ["Java 21", "Swing", "Maven"],
-        repo: "https://github.com/josegonzalezal/file-searcher"
+        name: "File Searcher",
+        tag: "Java 21",
+        desc: "Desktop file indexing and duplicate file detector built with Java 21, Swing, and Maven.",
+        url: "https://github.com/josegonzalezal/file-searcher"
       },
       {
-        title: "Local MCP Server",
-        description: "Local Python FastMCP server enabling AI coding agents to extract and process YouTube video transcripts directly via URL or video ID.",
-        tags: ["Python", "MCP", "AI Tooling"],
-        repo: "https://github.com/josegonzalezal/Local-MCP-server"
+        name: "Local MCP Server",
+        tag: "Python · MCP",
+        desc: "Local FastMCP server for extracting and processing YouTube video transcripts inside AI coding agents.",
+        url: "https://github.com/josegonzalezal/Local-MCP-server"
       },
       {
-        title: "PiPatternAnalyzer",
-        description: "Interactive Java GUI application for real-time visual exploration, geometric pattern detection, and digit sequence searching across Pi.",
-        tags: ["Java", "Algorithms", "Visualization"],
-        repo: "https://github.com/josegonzalezal/PiPatternAnalyzer"
-      },
-      {
-        title: "Culinaria PHP (mise)",
-        description: "Full-stack culinary management web application supporting recipe parsing, dynamic portion scaling, ingredient substitutions, and allergen tracking.",
-        tags: ["PHP", "MySQL", "Web App"],
-        repo: "https://github.com/josegonzalezal"
+        name: "PiPatternAnalyzer",
+        tag: "Java",
+        desc: "Interactive desktop GUI for geometric pattern detection and sequence searching across Pi digits.",
+        url: "https://github.com/josegonzalezal/PiPatternAnalyzer"
       }
     ];
 
-    const grid = document.getElementById("projects-grid");
-    projects.forEach((p) => {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `
-        <div>
-          <h3>${p.title}</h3>
-          <p>${p.description}</p>
-        </div>
-        <div>
-          <div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
-          <a class="card-link" href="${p.repo}" target="_blank" rel="noopener">View on GitHub →</a>
-        </div>
+    const linksContainer = document.getElementById("links-list");
+    links.forEach((item) => {
+      const a = document.createElement("a");
+      a.className = "link-btn";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = `
+        <span class="link-left">
+          <span class="link-icon">${item.badge}</span>
+          <span>${item.label}</span>
+        </span>
+        <span class="link-arrow">↗</span>
       `;
-      grid.appendChild(card);
+      linksContainer.appendChild(a);
+    });
+
+    const projectsContainer = document.getElementById("projects-list");
+    projects.forEach((p) => {
+      const a = document.createElement("a");
+      a.className = "project-item";
+      a.href = p.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = `
+        <div class="project-header">
+          <strong>${p.name}</strong>
+          <span class="project-tag">${p.tag}</span>
+        </div>
+        <p>${p.desc}</p>
+      `;
+      projectsContainer.appendChild(a);
     });
   </script>
 </body>
