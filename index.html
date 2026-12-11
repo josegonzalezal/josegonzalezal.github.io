@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>José González Alonso | Software & AI Developer</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --border: #1e2636;
+      --text: #e2e8f0;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.12);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      padding: 2rem 1.25rem;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    section {
+      margin-bottom: 2.75rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1.1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h2::before {
+      content: "#";
+      color: var(--accent);
+      font-family: monospace;
+    }
+    .about-text {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+    .tag {
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+    .card-link {
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .card-link:hover {
+      text-decoration: underline;
+    }
+    .timeline-item {
+      border-left: 2px solid var(--border);
+      padding-left: 1.1rem;
+      margin-bottom: 1.35rem;
+    }
+    .timeline-item h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .timeline-meta {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-family: monospace;
+      margin-bottom: 0.3rem;
+    }
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .stack-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">@tachys_tau // josegonzalezal</div>
+      <h1>José González Alonso</h1>
+      <p class="subtitle">Software Developer &amp; AI Engineering Trainee — Systems, Local LLMs, Web &amp; Java Tooling</p>
+      <div class="links">
+        <a href="https://github.com/josegonzalezal" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:josegonzalezal@gmx.com">Email</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>About</h2>
+      <p class="about-text">
+        Multiplatform Application Development (DAM) student based in Spain with hands-on experience building production AI applications, local Model Context Protocol (MCP) servers, client-side cryptography utilities, and zero-dependency desktop and web tools. Focused on clean architecture, privacy-first software, and self-hosted local inference workflows.
+      </p>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+      <div class="grid" id="projects-grid"></div>
+    </section>
+
+    <section>
+      <h2>Experience &amp; Education</h2>
+      <div class="timeline-item">
+        <h3>AI Software Engineering Trainee — Nebius</h3>
+        <div class="timeline-meta">Jun 2026 – Aug 2026 · Amsterdam, Netherlands</div>
+        <p>Developed a production AI application powered by AWS Bedrock (Amazon Nova), Next.js, TypeScript, Supabase, Trigger.dev, and Langfuse in containerized Docker/WSL2 environments.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Higher Vocational Training in Multiplatform Application Development (DAM)</h3>
+        <div class="timeline-meta">2024 – Present · CIFP Sagrada Familia SAFAtech (Valladolid)</div>
+        <p>Focused on Java object-oriented programming, relational databases (SQL/MySQL), web standards, Linux administration, and Docker.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Telecommunications Technician — Telecomunicaciones Merino S.A. &amp; Colegio Don Bosco</h3>
+        <div class="timeline-meta">2021 – 2024 · León, Spain</div>
+        <p>Intermediate Vocational Training in Telecommunications Installations followed by a technical internship focused on hardware diagnostics, networking, and embedded microcontrollers (ESP32, Raspberry Pi).</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Stack &amp; Certifications</h2>
+      <div class="stack-list">
+        <span class="stack-pill">Java 21 &amp; Maven</span>
+        <span class="stack-pill">Python &amp; FastMCP</span>
+        <span class="stack-pill">TypeScript &amp; Next.js</span>
+        <span class="stack-pill">HTML5 / CSS3 / Vanilla JS</span>
+        <span class="stack-pill">SQL / MySQL / Supabase</span>
+        <span class="stack-pill">Docker &amp; Linux</span>
+        <span class="stack-pill">llama.cpp &amp; AWS Bedrock</span>
+        <span class="stack-pill">Harvard CS50x &amp; CS50AI</span>
+        <span class="stack-pill">Anthropic MCP Certified</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>José González Alonso (Tachys Tau)</span>
+      <span>Hosted via GitHub Pages · josegonzalezal.is-a.dev</span>
+    </footer>
+  </div>
+
+  <script>
+    const projects = [
+      {
+        title: "Grapher",
+        description: "Zero-dependency HTML5 Canvas mathematical graphing web app with a custom recursive-descent parser, live parameter sliders, and SVG/LaTeX/MathML export.",
+        tags: ["JavaScript", "HTML5 Canvas", "Parser"],
+        repo: "https://github.com/josegonzalezal/grapher"
+      },
+      {
+        title: "Palimpsest",
+        description: "Client-side encryption and steganography web application implementing AES-256-GCM and Argon2id embedded directly into PNG and WAV media files.",
+        tags: ["Web Crypto", "AES-256-GCM", "Steganography"],
+        repo: "https://github.com/josegonzalezal/palimpsest"
+      },
+      {
+        title: "File Searcher",
+        description: "Desktop file indexing and duplicate detection utility built with Java 21, Swing, and Maven featuring a dark UI and automated unit tests.",
+        tags: ["Java 21", "Swing", "Maven"],
+        repo: "https://github.com/josegonzalezal/file-searcher"
+      },
+      {
+        title: "Local MCP Server",
+        description: "Local Python FastMCP server enabling AI coding agents to extract and process YouTube video transcripts directly via URL or video ID.",
+        tags: ["Python", "MCP", "AI Tooling"],
+        repo: "https://github.com/josegonzalezal/Local-MCP-server"
+      },
+      {
+        title: "PiPatternAnalyzer",
+        description: "Interactive Java GUI application for real-time visual exploration, geometric pattern detection, and digit sequence searching across Pi.",
+        tags: ["Java", "Algorithms", "Visualization"],
+        repo: "https://github.com/josegonzalezal/PiPatternAnalyzer"
+      },
+      {
+        title: "Culinaria PHP (mise)",
+        description: "Full-stack culinary management web application supporting recipe parsing, dynamic portion scaling, ingredient substitutions, and allergen tracking.",
+        tags: ["PHP", "MySQL", "Web App"],
+        repo: "https://github.com/josegonzalezal"
+      }
+    ];
+
+    const grid = document.getElementById("projects-grid");
+    projects.forEach((p) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div>
+          <h3>${p.title}</h3>
+          <p>${p.description}</p>
+        </div>
+        <div>
+          <div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+          <a class="card-link" href="${p.repo}" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
